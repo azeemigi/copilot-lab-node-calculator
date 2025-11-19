@@ -4,6 +4,17 @@
     <link rel="stylesheet" href="default.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
     <script src="client.js"></script>
+    <script>
+      // Auto-reload functionality
+      if (typeof(EventSource) !== "undefined") {
+        const source = new EventSource('/events');
+        source.onmessage = function(event) {
+          if (event.data === 'reload') {
+            window.location.reload();
+          }
+        };
+      }
+    </script>
   </head>
   <body onLoad="setValue(0)">
     <div class="container">
